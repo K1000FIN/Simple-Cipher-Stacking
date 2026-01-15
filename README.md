@@ -1,0 +1,1 @@
+This program is a tool that allows users to encrypt and decrypt messages using a combination of two classic cryptographic methods: the Caesar Cipher and the Vigenere Cipher (The process is called cipher stacking).
