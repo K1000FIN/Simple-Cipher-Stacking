@@ -2,9 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import string
 
-# -----------------------------
-# Cipher Logic (Model)
-# -----------------------------
+
 ALPHABET = string.ascii_uppercase
 
 class CipherLogic:
@@ -58,9 +56,7 @@ class CipherLogic:
             step1 = CipherLogic.caesar(text, caesar_shift, decrypt=False)
             return CipherLogic.vigenere(step1, vigenere_key, decrypt=False)
 
-# -----------------------------
-# GUI Application (View/Controller)
-# -----------------------------
+
 class CipherApp:
     def __init__(self, root):
         self.root = root
@@ -86,14 +82,14 @@ class CipherApp:
         FG_COLOR = "cyan"
         ACCENT_COLOR = "#004444" 
 
-        # Global Config
+        
         style.configure(".", background=BG_COLOR, foreground=FG_COLOR, font=("Consolas", 10))
         
-        # Frame and Label
+        
         style.configure("TFrame", background=BG_COLOR)
         style.configure("TLabel", background=BG_COLOR, foreground=FG_COLOR)
         
-        # Button Styles
+        
         style.configure("TButton", 
                         background=BG_COLOR, 
                         foreground=FG_COLOR, 
@@ -106,7 +102,7 @@ class CipherApp:
                   background=[("active", ACCENT_COLOR), ("pressed", FG_COLOR)],
                   foreground=[("pressed", BG_COLOR)])
 
-        # Entry Styles - Added fieldbackground for the internal text area
+        
         style.configure("TEntry", 
                         fieldbackground=BG_COLOR, 
                         foreground=FG_COLOR, 
@@ -120,7 +116,7 @@ class CipherApp:
         main_frame.grid(row=0, column=0, sticky="nsew")
         main_frame.columnconfigure(1, weight=1) # Allow entry boxes to expand
 
-        # --- Input Section ---
+        
         ttk.Label(main_frame, text="MESSAGE:").grid(row=0, column=0, sticky="w", pady=5)
         self.entry_message = ttk.Entry(main_frame)
         self.entry_message.grid(row=0, column=1, sticky="ew", pady=5, padx=5)
@@ -133,7 +129,7 @@ class CipherApp:
         self.entry_vigenere = ttk.Entry(main_frame)
         self.entry_vigenere.grid(row=2, column=1, sticky="ew", pady=5, padx=5)
 
-        # --- Button Section ---
+        
         btn_frame = ttk.Frame(main_frame)
         btn_frame.grid(row=3, column=0, columnspan=2, pady=20)
         
@@ -141,7 +137,6 @@ class CipherApp:
         ttk.Button(btn_frame, text="DECRYPT", command=self.run_decrypt).pack(side="left", padx=10)
         ttk.Button(btn_frame, text="CLEAR", command=self.clear_fields).pack(side="left", padx=10)
 
-        # --- Output Section ---
         ttk.Label(main_frame, text="RESULT:").grid(row=4, column=0, sticky="w")
         
         self.output_text = tk.Text(
@@ -205,6 +200,5 @@ class CipherApp:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    # Set the icon color/theme at the OS level if possible
     app = CipherApp(root)
     root.mainloop()
